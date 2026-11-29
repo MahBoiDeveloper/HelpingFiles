@@ -390,9 +390,9 @@ uninstall_openrad() (
 if (( $# > 0 )) && [[ $# != 1 || $1 != --uninstall ]]; then
   fail 'Usage: install-openrad.sh [--uninstall]'
 fi
-if [[ $EUID -ne 0 ]] || ! ( . /etc/os-release && [[ ${ID:-} == ubuntu ]] ); then
-  fail 'Run this script as root on Ubuntu.'
-fi
+# if [[ $EUID -ne 0 ]] || ! ( . /etc/os-release && [[ ${ID:-} == ubuntu ]] ); then
+#   fail 'Run this script as root on Ubuntu.'
+# fi
 [[ -d /run/systemd/system ]] || fail 'This script requires a system instance of systemd.'
 if [[ ${1:-} == --uninstall ]]; then
   uninstall_openrad
